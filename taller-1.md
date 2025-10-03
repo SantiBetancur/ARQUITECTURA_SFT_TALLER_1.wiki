@@ -64,10 +64,10 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-## **Atributo de compatibilidad**
+# **Atributo de compatibilidad**
 
 
-## **Aspectos Positivos de Compatibilidad**
+## Aspectos Positivos de Compatibilidad
 
 ### **Compatibilidad Web Robusta**
 - **Navegadores Modernos**: Soporte completo para Chrome, Firefox, Safari y Edge (últimas 2 versiones)
@@ -115,7 +115,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-## 📈 **Métricas de Compatibilidad**
+## **Métricas de Compatibilidad**
 
 | Aspecto | Cobertura | Estado |
 |---------|-----------|--------|
@@ -126,7 +126,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 | **Accesibilidad** | 75% |  En Progreso |
 
 ---
-## **Conclusión**
+## **Conclusiones**
 
 - En general, la interfaz actual presenta algunos elementos que, aunque bien intencionados, terminan afectando la **usabilidad** y la **claridad**.  
 El principal reto es simplificar la navegación, reducir la fricción para el usuario y aplicar patrones de diseño que sean familiares e intuitivos.  
