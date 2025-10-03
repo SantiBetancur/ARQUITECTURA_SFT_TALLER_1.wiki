@@ -1,10 +1,12 @@
-#  Revisión Autocrítica de la Interfaz
+#  Revisión Autocrítica 
+
+## **Atrubuto de usabilidad**
 
 La siguiente revisión recopila observaciones sobre la experiencia de usuario y la presentación visual de la plataforma. Se señalan puntos de mejora en cuanto a usabilidad, diseño y claridad funcional.
 
 ---
 
-## 1. Difuminado en la parte superior
+### 1. Difuminado en la parte superior
 
 > El difuminado que aparece en la parte superior genera un obstáculo visual innecesario.  
 > En lugar de mejorar la estética, termina reduciendo la legibilidad en los formularios y complica la navegación.  
@@ -18,7 +20,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-## 2. Registro obligatorio y landing page confusa
+### 2. Registro obligatorio y landing page confusa
 
 > La plataforma exige **registro previo** para visualizar productos, lo que genera fricción desde el inicio.  
 > Además, la **landing page** presenta una estructura parecida a la de un mapa de universidades, donde se localizan vendedores, lo que resulta poco intuitivo.  
@@ -33,7 +35,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-## 3. Botón de corazón ambiguo en productos
+### 3. Botón de corazón ambiguo en productos
 
 > En la página de detalle de los productos se incluye un **botón con ícono de corazón** en la parte inferior izquierda.  
 > Su funcionalidad no es clara: el usuario no sabe si significa “favorito”, “me gusta”, “guardar para después” o si está relacionado con la calificación del producto.  
@@ -48,7 +50,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-## 4. Botón de flecha redundante
+### 4. Botón de flecha redundante
 
 > En la esquina superior derecha aparece un botón con un ícono de **flecha hacia atrás**.  
 > Su función es básicamente la misma que el **botón de retroceso del navegador**, lo que lo convierte en un elemento redundante.  
@@ -62,7 +64,7 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 
 ---
 
-# **Conclusión**
+### **Conclusión**
 
 En general, la interfaz actual presenta algunos elementos que, aunque bien intencionados, terminan afectando la **usabilidad** y la **claridad**.  
 El principal reto es simplificar la navegación, reducir la fricción para el usuario y aplicar patrones de diseño que sean familiares e intuitivos.  
