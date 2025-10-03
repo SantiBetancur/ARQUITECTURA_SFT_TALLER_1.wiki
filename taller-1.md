@@ -128,9 +128,9 @@ La siguiente revisión recopila observaciones sobre la experiencia de usuario y 
 ---
 ## **Conclusiones**
 
-- En general, la interfaz actual presenta algunos elementos que, aunque bien intencionados, terminan afectando la **usabilidad** y la **claridad**.  
+- En general, la interfaz actual presenta algunos elementos que, aunque bien intencionados, terminan afectando la usabilidad y la claridad.  
 El principal reto es simplificar la navegación, reducir la fricción para el usuario y aplicar patrones de diseño que sean familiares e intuitivos.  
-Un diseño más limpio y coherente permitirá que los usuarios se concentren en lo esencial: **explorar y adquirir productos sin obstáculos innecesarios**.
+Un diseño más limpio y coherente permitirá que los usuarios se concentren en lo esencial.
 
-- El proyecto LocalMarket presenta una **base sólida de compatibilidad** con oportunidades significativas de mejora. Los aspectos positivos incluyen una arquitectura moderna y flexible, mientras que los desafíos principales se centran en la gestión de dependencias externas y la compatibilidad con sistemas legacy.
+- El proyecto LocalMarket presenta una base sólida de compatibilidad con oportunidades significativas de mejora. Los aspectos positivos incluyen una arquitectura moderna y flexible, mientras que los desafíos principales se centran en la gestión de dependencias externas y la compatibilidad con sistemas legacy.
 
