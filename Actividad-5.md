@@ -35,10 +35,14 @@ Se corrigieron los problemas antes mencionados, creando métodos para pre-calcul
 
 ***
 
-## 2. Refactor de algunas Views para seguir un patrón ClassBased Views.
+## 2. Refactor de algunas Views para seguir un patrón Class-Based Views.
 **Nota: por temas de tiempo no aplicamos esta refactorización a todas la views ya que el proyecto tiene ciertas views con bastantes líneas de código por lo que seleccionamos las views menos complejas para aplicar el patrón**
 
 ## Community_main_page Views
+**View antes de aplicar el patrón:**
+
+Esta view presentaba ciertos problemas no sólo por no implementar el patrón, si que además era ineficiente en la gestión del context para la template y en las queries de búsqueda.
+
 `
 def home(request):
     context = {}
@@ -77,53 +81,49 @@ def home(request):
             context['seller_name'] = seller_instance.name
     return render(request, "home.html", context)
 
-def prod_detail(request, product_id):
-        product = get_object_or_404(Product, pk = product_id)
-        context = {}
-        context['dataset'] = product
-        user = get_user(request)
-
-        user_instance = None
-        has_duplicates = False
-        if user.is_authenticated:
-            user_instance = User.objects.get(id = user.id)
-            context['session_user'] = user_instance.username
-            existing_fav = ProductUser.objects.filter(user_info_id = user_instance, product_info_id = product_id).annotate(count=Count('id'))
-            has_duplicates = len(existing_fav) > 0
-            
-            
-            if request.method == 'POST':
-                new_instance = ProductUser()
-                user = User.objects.get(id = user.id)
-                new_instance.user_info = user
-                current_product = Product.objects.get(pk = product_id)
-                if not has_duplicates: 
-                    new_instance.product_info = current_product
-                    new_instance.save()
-                    has_duplicates = True
-                    context['has_duplicates'] = has_duplicates
-                    context['seller_id'] = product.seller_info.id
-                    return render(request, 'product_detail.html', context)
-                elif has_duplicates:
-                    favorite = ProductUser.objects.filter(product_info = current_product)
-                    favorite.delete()
-                    has_duplicates = False
-                    context['has_duplicates'] = has_duplicates
-                    context['seller_id'] = product.seller_info.id
-                    return render(request, 'product_detail.html', context)
-            
-                  
-            context['seller_id'] = product.seller_info.id
-            context['has_duplicates'] = has_duplicates
-            return render(request, 'product_detail.html', context)
-            
-            
-        
-def user_logout(request):
-    logout(request)
-    return redirect('/')
+`
+**View implementada con el patrón de diseño:**
+La view ahora se presenta más legible y escalable debido principalemente al correcto manejo del context y renderizado automático de las templates, adicionalmente corregimos los problemas de ineficiencia.
 
 `
-
+class HomeView(TemplateView):
+    template_name = 'home.html'
+    paginate_by = 9
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        request = self.request
+        
+        # Get the search query
+        search_query = request.GET.get("search")
+        products_queryset = Product.objects.all()
+        
+        if search_query:
+            products_queryset = products_queryset.filter(
+                Q(name__icontains=search_query) |
+                Q(price__icontains=search_query)
+            )
+        
+        # Pagination
+        paginator = Paginator(products_queryset, self.paginate_by)
+        page_number = request.GET.get('page')
+        context['page_obj'] = paginator.get_page(page_number)
+        
+        # Authenticated user
+        user = request.user  
+        
+        if user.is_authenticated:
+            context['session_user'] = user.username
+              
+            try:
+                seller = Seller.objects.select_related('user_info').get(user_info=user)
+                context['is_seller'] = True
+                context['seller_id'] = seller.id
+                context['seller_name'] = seller.name
+            except Seller.DoesNotExist:
+                context['is_seller'] = False
+        
+        return context
+`
 
 
