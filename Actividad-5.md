@@ -14,8 +14,14 @@ En este caso en particular habían bastantes detalles a mejorar así como seguir
 > * Mejor rendimiento: Las consultas serán más eficientes
 > * Integridad de datos: Constraints apropiados (unique_together)
 > * Flexibilidad: Fácil agregar nuevas funcionalidades
+
 ### CommunityPage App Models:
-Los modelos intervenidos para este caso fueron los que gestionan las comunidades y los vendedores de las comunidades (Community, CommunitySeller respectivamente):
+
+Se intervino el modelo que gestiona las comunidades "communities" ya que también presenta varios puntos de mejora como lo son:
+
+> * Nombramiento del modelo
+> * Campos calculados de manera ineficiente (sellers_count, products_count)
+> * Relaciones ambiguas entre vendedores y comunidades.
 
 <img width="585" height="248" alt="image" src="https://github.com/user-attachments/assets/3950ebb4-2022-4c96-bb62-1791feb98cb7" />
 
@@ -23,7 +29,8 @@ Estos modelos también sufrieron una normalización ya que habían bastantes pun
 <img width="611" height="643" alt="image" src="https://github.com/user-attachments/assets/91f7e76a-d382-47a6-8afd-3683f19a09b4" />
 
 #### **Mejoras implementadas con la normalización**
-Se mejoraron 
+
+Se corrigieron los problemas antes mencionados, creando métodos para pre-calcular valores en seller_count y products_count, así como la creación de otro modelo "CommunitySeller" para normalizar la relación entre vendedores y comunidades.
 
 ***
 
