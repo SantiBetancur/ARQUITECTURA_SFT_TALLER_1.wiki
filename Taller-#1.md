@@ -1,6 +1,6 @@
 #  Revisión Autocrítica 
 
-## **Atrubuto de usabilidad**
+## **Atributo de usabilidad**
 
 La siguiente revisión recopila observaciones sobre la experiencia de usuario y la presentación visual de la plataforma. Se señalan puntos de mejora en cuanto a usabilidad, diseño y claridad funcional.
 
