@@ -23,11 +23,7 @@ Estos modelos también sufrieron una normalización ya que habían bastantes pun
 <img width="611" height="643" alt="image" src="https://github.com/user-attachments/assets/91f7e76a-d382-47a6-8afd-3683f19a09b4" />
 
 #### **Mejoras implementadas con la normalización**
-Se agregaron campos adicionales:
-> 1. description: Para describir la comunidad
-> 2. created_at: Timestamp de creación
-CommunitySeller: Relación many-to-many normalizada entre comunidades y vendedores
-Propiedades calculadas: sellers_count y products_count calculados dinámicamente
+Se mejoraron 
 
 ***
 
