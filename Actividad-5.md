@@ -41,7 +41,7 @@ Se corrigieron los problemas antes mencionados, creando métodos para pre-calcul
 ### Home View
 **View antes de aplicar el patrón:**
 
-Esta view presentaba ciertos problemas no sólo por no implementar el patrón, si que además era ineficiente en la gestión del context para la template y en las queries de búsqueda.
+Esta view presentaba ciertos problemas no sólo por no implementar el patrón, si no que además era ineficiente en la gestión del context y en las queries de búsqueda.
 
 <img width="588" height="607" alt="image" src="https://github.com/user-attachments/assets/7466e40b-ed98-4f50-9ba8-bf61ff77f841" />
 
