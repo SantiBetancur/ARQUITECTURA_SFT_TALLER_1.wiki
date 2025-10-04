@@ -58,9 +58,15 @@ Esta view también presentaba problemas de legibilidad, escalabilidad principalm
 <img width="975" height="647" alt="image" src="https://github.com/user-attachments/assets/6c32c75a-6960-4bc0-8ee7-85e9c2b1d2df" />
 
 **Versión con el patrón:**
-<img width="519" height="781" alt="image" src="https://github.com/user-attachments/assets/8aa77491-6590-4604-8318-a41685c42dfa" />
 
+<img width="519" height="781" alt="image" src="https://github.com/user-attachments/assets/8aa77491-6590-4604-8318-a41685c42dfa" />
 <img width="459" height="229" alt="image" src="https://github.com/user-attachments/assets/cd398503-ffb9-4cf6-b1bf-64c3d29e9821" />
+
+# Mejoras conseguidas con la aplicación de los patrones en la arquitectura:
+
+Las mejoras más evidentes fueron la legibilidad y escalabilidad del código debido a que el proyecto es de un tamaño considerable por lo que al tener bastantes funcionalidades se volvió necesario aplicar este tipo de patrones en la arquitectura para poder garantizar que otros desarrolladores puedan seguir agregándo funcionalidades en un futuro.
+
+Por otro lado también pudimos observar una ligera mejora en el rendimiento general del sitio cuando accedíamos a las partes afectadas directamente por el refactoring, algo que será más evidente entre más llena esté la base de datos.
 
 
 
