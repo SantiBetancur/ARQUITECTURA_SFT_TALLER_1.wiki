@@ -38,92 +38,29 @@ Se corrigieron los problemas antes mencionados, creando métodos para pre-calcul
 ## 2. Refactor de algunas Views para seguir un patrón Class-Based Views.
 **Nota: por temas de tiempo no aplicamos esta refactorización a todas la views ya que el proyecto tiene ciertas views con bastantes líneas de código por lo que seleccionamos las views menos complejas para aplicar el patrón**
 
-## Community_main_page Views
+### Home View
 **View antes de aplicar el patrón:**
 
 Esta view presentaba ciertos problemas no sólo por no implementar el patrón, si que además era ineficiente en la gestión del context para la template y en las queries de búsqueda.
 
-`
-def home(request):
-    context = {}
+<img width="588" height="607" alt="image" src="https://github.com/user-attachments/assets/7466e40b-ed98-4f50-9ba8-bf61ff77f841" />
 
-    products_queryset = Product.objects.all()
-    search_query = request.GET.get("search")
-
-    #Search by product attrs
-    if search_query:
-       
-            # Si el valor de búsqueda no es un número, busca coincidencias parciales en los campos 'name' y 'description'
-            products_queryset = Product.objects.filter(
-                Q(name__icontains=search_query) |
-                Q(price__icontains=search_query)
-            )
-
-   
-    #Pagination of the products queryset
-    queryset_paginator =   Paginator(products_queryset, 9)
-    page_number = request.GET.get('page')
-    page_obj = queryset_paginator.get_page(page_number)
-    context['page_obj'] = page_obj
-
-    user = get_user(request)
-    user_instance = None
-    seller_instance = None
-    if user.is_authenticated:
-        user_instance = User.objects.get(id = user.id)
-        context['session_user'] = user_instance.username
-        is_seller = Seller.objects.filter(user_info = user_instance).exists()
-        context['is_seller'] = is_seller
-        
-        if is_seller:
-            seller_instance = Seller.objects.filter(user_info = user_instance).first()
-            context['seller_id'] = seller_instance.id
-            context['seller_name'] = seller_instance.name
-    return render(request, "home.html", context)
-
-`
 **View implementada con el patrón de diseño:**
 La view ahora se presenta más legible y escalable debido principalemente al correcto manejo del context y renderizado automático de las templates, adicionalmente corregimos los problemas de ineficiencia.
 
-`
-class HomeView(TemplateView):
-    template_name = 'home.html'
-    paginate_by = 9
-    
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        request = self.request
-        
-        # Get the search query
-        search_query = request.GET.get("search")
-        products_queryset = Product.objects.all()
-        
-        if search_query:
-            products_queryset = products_queryset.filter(
-                Q(name__icontains=search_query) |
-                Q(price__icontains=search_query)
-            )
-        
-        # Pagination
-        paginator = Paginator(products_queryset, self.paginate_by)
-        page_number = request.GET.get('page')
-        context['page_obj'] = paginator.get_page(page_number)
-        
-        # Authenticated user
-        user = request.user  
-        
-        if user.is_authenticated:
-            context['session_user'] = user.username
-              
-            try:
-                seller = Seller.objects.select_related('user_info').get(user_info=user)
-                context['is_seller'] = True
-                context['seller_id'] = seller.id
-                context['seller_name'] = seller.name
-            except Seller.DoesNotExist:
-                context['is_seller'] = False
-        
-        return context
-`
+<img width="658" height="659" alt="image" src="https://github.com/user-attachments/assets/9ab7a62a-1a96-4501-8a4a-f10d33336942" />
+
+### ProductDetailView
+
+Esta view también presentaba problemas de legibilidad, escalabilidad principalmente por el incorrecto manejo del context.
+**Versión sin el patrón:**
+
+<img width="975" height="647" alt="image" src="https://github.com/user-attachments/assets/6c32c75a-6960-4bc0-8ee7-85e9c2b1d2df" />
+
+**Versión con el patrón:**
+<img width="519" height="781" alt="image" src="https://github.com/user-attachments/assets/8aa77491-6590-4604-8318-a41685c42dfa" />
+
+<img width="459" height="229" alt="image" src="https://github.com/user-attachments/assets/cd398503-ffb9-4cf6-b1bf-64c3d29e9821" />
+
 
 
