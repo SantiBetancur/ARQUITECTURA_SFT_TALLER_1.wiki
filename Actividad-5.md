@@ -15,7 +15,7 @@ En este caso en particular habían bastantes detalles a mejorar así como seguir
 > * Integridad de datos: Constraints apropiados (unique_together)
 > * Flexibilidad: Fácil agregar nuevas funcionalidades
 ### CommunityPage App Models:
-Los modelos intervenidos para este caso fueron los que gestionan las comunidades y los vendedores (Community, CommunitySeller respectivamente):
+Los modelos intervenidos para este caso fueron los que gestionan las comunidades y los vendedores de las comunidades (Community, CommunitySeller respectivamente):
 
 <img width="585" height="248" alt="image" src="https://github.com/user-attachments/assets/3950ebb4-2022-4c96-bb62-1791feb98cb7" />
 
