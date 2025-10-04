@@ -25,7 +25,8 @@ Se intervino el modelo que gestiona las comunidades "communities" ya que tambié
 
 <img width="585" height="248" alt="image" src="https://github.com/user-attachments/assets/3950ebb4-2022-4c96-bb62-1791feb98cb7" />
 
-Estos modelos también sufrieron una normalización ya que habían bastantes puntos de mejora, como agregar parámetros para calcular la cantidad de vendedores y comunidades o mejorar las relaciones entre los modelos.
+#### Modelos normalizados:
+
 <img width="611" height="643" alt="image" src="https://github.com/user-attachments/assets/91f7e76a-d382-47a6-8afd-3683f19a09b4" />
 
 #### **Mejoras implementadas con la normalización**
