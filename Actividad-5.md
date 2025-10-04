@@ -35,3 +35,95 @@ Se corrigieron los problemas antes mencionados, creando métodos para pre-calcul
 
 ***
 
+## 2. Refactor de algunas Views para seguir un patrón ClassBased Views.
+**Nota: por temas de tiempo no aplicamos esta refactorización a todas la views ya que el proyecto tiene ciertas views con bastantes líneas de código por lo que seleccionamos las views menos complejas para aplicar el patrón**
+
+## Community_main_page Views
+`
+def home(request):
+    context = {}
+
+    products_queryset = Product.objects.all()
+    search_query = request.GET.get("search")
+
+    #Search by product attrs
+    if search_query:
+       
+            # Si el valor de búsqueda no es un número, busca coincidencias parciales en los campos 'name' y 'description'
+            products_queryset = Product.objects.filter(
+                Q(name__icontains=search_query) |
+                Q(price__icontains=search_query)
+            )
+
+   
+    #Pagination of the products queryset
+    queryset_paginator =   Paginator(products_queryset, 9)
+    page_number = request.GET.get('page')
+    page_obj = queryset_paginator.get_page(page_number)
+    context['page_obj'] = page_obj
+
+    user = get_user(request)
+    user_instance = None
+    seller_instance = None
+    if user.is_authenticated:
+        user_instance = User.objects.get(id = user.id)
+        context['session_user'] = user_instance.username
+        is_seller = Seller.objects.filter(user_info = user_instance).exists()
+        context['is_seller'] = is_seller
+        
+        if is_seller:
+            seller_instance = Seller.objects.filter(user_info = user_instance).first()
+            context['seller_id'] = seller_instance.id
+            context['seller_name'] = seller_instance.name
+    return render(request, "home.html", context)
+
+def prod_detail(request, product_id):
+        product = get_object_or_404(Product, pk = product_id)
+        context = {}
+        context['dataset'] = product
+        user = get_user(request)
+
+        user_instance = None
+        has_duplicates = False
+        if user.is_authenticated:
+            user_instance = User.objects.get(id = user.id)
+            context['session_user'] = user_instance.username
+            existing_fav = ProductUser.objects.filter(user_info_id = user_instance, product_info_id = product_id).annotate(count=Count('id'))
+            has_duplicates = len(existing_fav) > 0
+            
+            
+            if request.method == 'POST':
+                new_instance = ProductUser()
+                user = User.objects.get(id = user.id)
+                new_instance.user_info = user
+                current_product = Product.objects.get(pk = product_id)
+                if not has_duplicates: 
+                    new_instance.product_info = current_product
+                    new_instance.save()
+                    has_duplicates = True
+                    context['has_duplicates'] = has_duplicates
+                    context['seller_id'] = product.seller_info.id
+                    return render(request, 'product_detail.html', context)
+                elif has_duplicates:
+                    favorite = ProductUser.objects.filter(product_info = current_product)
+                    favorite.delete()
+                    has_duplicates = False
+                    context['has_duplicates'] = has_duplicates
+                    context['seller_id'] = product.seller_info.id
+                    return render(request, 'product_detail.html', context)
+            
+                  
+            context['seller_id'] = product.seller_info.id
+            context['has_duplicates'] = has_duplicates
+            return render(request, 'product_detail.html', context)
+            
+            
+        
+def user_logout(request):
+    logout(request)
+    return redirect('/')
+
+`
+
+
+
